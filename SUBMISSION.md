@@ -49,8 +49,8 @@ start to finish including the blurry tricky case. Upload, then paste link
 here and in the BUIDL form via + Video.]
 
 ## Code
-[TODO: public GitHub/GitLab/Bitbucket link judges can open. Setup + run
-commands are in README.md.]
+https://github.com/NarkoSu-bit/receiptlens-local
+Setup + run commands are in README.md.
 
 ## Device / model / prompt disclosure
 - Device: 4-core Linux VM, CPU only (no GPU), ~8 GB RAM.
