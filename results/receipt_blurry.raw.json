@@ -1,0 +1,6 @@
+{
+  "raw_text": "{\n  \"merchant\": \"WARUNG BU SARI\",\n  \"date\": \"2026-12-21\",\n  \"currency\": \"IDR\",\n  \"items\": [\n    {\"name\": \"Kopi Bubuk 200g\", \"qty\": 2, \"unit_price\": \"18.000\", \"line_total\": \"36.000\"},\n    {\"name\": \"Susu Kental Manis\", \"qty\": 4, \"unit_price\": \"11.500\", \"line_total\": \"46.000\"},\n    {\"name\": \"Roti Tawar\", \"qty\": 1, \"unit_price\": \"16.000\", \"line_total\": \"16.000\"}\n  ],\n  \"subtotal\": null,\n  \"discount\": 0,\n  \"tax\": 0,\n  \"total\": \"98.000\",\n  \"payment_method\": \"QRIS\",\n  \"uncertain_fields\": []\n}",
+  "backend": "visionpsy2-850m-gguf-q4_k_m-imat/llama.cpp-cpu",
+  "seconds": 40.6,
+  "note": "Raw VisionPsy2 answer from the live local run on 2026-12-25; replay only, not a live run."
+}

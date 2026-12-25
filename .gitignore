@@ -1,0 +1,6 @@
+models/*.gguf
+vendor/
+.tmpbuild/
+__pycache__/
+*.pyc
+results/expenses.csv

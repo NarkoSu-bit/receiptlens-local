@@ -1,0 +1,108 @@
+{
+  "source_image": "examples/receipt_discount.png",
+  "backend": "visionpsy2-850m-gguf-q4_k_m-imat/llama.cpp-cpu",
+  "model_seconds": 46.3,
+  "prompt": "You are reading a photo of a shopping receipt. Extract ONLY what is printed on the receipt. Do not guess values you cannot read; use null instead and list the field name in \"uncertain_fields\".\n\nReply with ONE JSON object and nothing else, in exactly this shape:\n{\n  \"merchant\": \"store name or null\",\n  \"date\": \"YYYY-MM-DD or null\",\n  \"currency\": \"ISO code like IDR, JPY, USD, or null\",\n  \"items\": [\n    {\"name\": \"item name\", \"qty\": 1, \"unit_price\": 0, \"line_total\": 0}\n  ],\n  \"subtotal\": 0,\n  \"discount\": 0,\n  \"tax\": 0,\n  \"total\": 0,\n  \"payment_method\": \"CASH, CARD, QRIS, ... or null\",\n  \"uncertain_fields\": [\"field names you could not read clearly\"]\n}\n\nRules:\n- Numbers are plain numbers without thousand separators or currency symbols.\n- IMPORTANT: on Indonesian receipts a dot is a THOUSAND separator, not a decimal point. \"68.000\" means sixty-eight thousand and must be output as 68000, never 68. \"1.250.500\" must be output as 1250500. A comma is the decimal separator: \"9.720,50\" means 9720.5.\n- qty, unit_price and line_total come from the receipt; if only a line total is printed, set qty to 1 and unit_price equal to line_total.\n- discount and tax are 0 when not printed. subtotal is null when no subtotal line is printed; never copy the total into subtotal.\n- Look carefully between SUBTOTAL and TOTAL for extra lines: PROMO/DISKON lines are the discount (output as a positive amount, e.g. \"PROMO MEMBER -10%  -10.800\" -> discount 10800) and PB1/PPN/TAX lines are the tax (e.g. \"PB1 10%  9.720\" -> tax 9720). Do not drop these lines; subtotal - discount + tax must equal the printed total.\n- payment_method mapping: \"TUNAI\"/\"CASH\" -> \"CASH\", \"KARTU DEBIT\"/\"KARTU KREDIT\"/\"DEBIT\"/\"CREDIT\" -> \"CARD\", \"QRIS\" -> \"QRIS\". Read the actual payment line; do not default to CASH.\n- Keep item names exactly as printed.\n- Output JSON only. No explanation, no markdown fences.",
+  "raw_model_answer": "{\n  \"merchant\": \"SATE & GRILL NUSANTARA\",\n  \"date\": \"2026-12-22\",\n  \"currency\": \"IDR\",\n  \"items\": [\n    {\"name\": \"Sate Ayam 10 tusuk\", \"qty\": 2, \"unit_price\": \"35.000\", \"line_total\": \"70.000\"},\n    {\"name\": \"Nasi Putih\", \"qty\": 2, \"unit_price\": \"8.000\", \"line_total\": \"16.000\"},\n    {\"name\": \"Es Teh Manis\", \"qty\": 2, \"unit_price\": \"6.000\", \"line_total\": \"12.000\"},\n    {\"name\": \"Kerupuk Udang\", \"qty\": 1, \"unit_price\": \"10.000\", \"line_total\": \"10.000\"}\n  ],\n  \"subtotal\": \"108.000\",\n  \"discount\": \"10.800\",\n  \"tax\": \"9.720\",\n  \"total\": \"106.920\",\n  \"payment_method\": \"KARTU DEBIT\",\n  \"uncertain_fields\": []\n}",
+  "extraction": {
+    "merchant": "SATE & GRILL NUSANTARA",
+    "date": "2026-12-22",
+    "currency": "IDR",
+    "items": [
+      {
+        "name": "Sate Ayam 10 tusuk",
+        "qty": 2,
+        "unit_price": 35000,
+        "line_total": 70000
+      },
+      {
+        "name": "Nasi Putih",
+        "qty": 2,
+        "unit_price": 8000,
+        "line_total": 16000
+      },
+      {
+        "name": "Es Teh Manis",
+        "qty": 2,
+        "unit_price": 6000,
+        "line_total": 12000
+      },
+      {
+        "name": "Kerupuk Udang",
+        "qty": 1,
+        "unit_price": 10000,
+        "line_total": 10000
+      }
+    ],
+    "subtotal": 108000,
+    "discount": 10800,
+    "tax": 9720,
+    "total": 106920,
+    "payment_method": "KARTU DEBIT",
+    "uncertain_fields": [],
+    "_corrections": [
+      "subtotal: '108.000' -> 108000 (dot thousand separator, IDR)",
+      "discount: '10.800' -> 10800 (dot thousand separator, IDR)",
+      "tax: '9.720' -> 9720 (dot thousand separator, IDR)",
+      "total: '106.920' -> 106920 (dot thousand separator, IDR)",
+      "items[0].unit_price: '35.000' -> 35000 (dot thousand separator, IDR)",
+      "items[0].line_total: '70.000' -> 70000 (dot thousand separator, IDR)",
+      "items[1].unit_price: '8.000' -> 8000 (dot thousand separator, IDR)",
+      "items[1].line_total: '16.000' -> 16000 (dot thousand separator, IDR)",
+      "items[2].unit_price: '6.000' -> 6000 (dot thousand separator, IDR)",
+      "items[2].line_total: '12.000' -> 12000 (dot thousand separator, IDR)",
+      "items[3].unit_price: '10.000' -> 10000 (dot thousand separator, IDR)",
+      "items[3].line_total: '10.000' -> 10000 (dot thousand separator, IDR)"
+    ]
+  },
+  "validation": {
+    "status": "verified",
+    "checks": [
+      {
+        "name": "line_total[0]",
+        "ok": true,
+        "detail": "2 x 35000 = 70000"
+      },
+      {
+        "name": "line_total[1]",
+        "ok": true,
+        "detail": "2 x 8000 = 16000"
+      },
+      {
+        "name": "line_total[2]",
+        "ok": true,
+        "detail": "2 x 6000 = 12000"
+      },
+      {
+        "name": "line_total[3]",
+        "ok": true,
+        "detail": "1 x 10000 = 10000"
+      },
+      {
+        "name": "items_sum_vs_subtotal",
+        "ok": true,
+        "detail": "items sum 108000 vs subtotal 108000"
+      },
+      {
+        "name": "total_equation",
+        "ok": true,
+        "detail": "108000 - discount 10800 + tax 9720 = 106920 vs printed total 106920"
+      }
+    ],
+    "reasons": [],
+    "computed": {
+      "items_sum": 108000.0,
+      "expected_total": 106920.0
+    }
+  },
+  "expense_record": {
+    "date": "2026-12-22",
+    "merchant": "SATE & GRILL NUSANTARA",
+    "currency": "IDR",
+    "total": 106920,
+    "items": 4,
+    "payment_method": "KARTU DEBIT",
+    "status": "verified",
+    "source_image": "examples/receipt_discount.png"
+  }
+}

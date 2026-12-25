@@ -1,0 +1,6 @@
+{
+  "raw_text": "{\n  \"merchant\": \"SATE & GRILL NUSANTARA\",\n  \"date\": \"2026-12-22\",\n  \"currency\": \"IDR\",\n  \"items\": [\n    {\"name\": \"Sate Ayam 10 tusuk\", \"qty\": 2, \"unit_price\": \"35.000\", \"line_total\": \"70.000\"},\n    {\"name\": \"Nasi Putih\", \"qty\": 2, \"unit_price\": \"8.000\", \"line_total\": \"16.000\"},\n    {\"name\": \"Es Teh Manis\", \"qty\": 2, \"unit_price\": \"6.000\", \"line_total\": \"12.000\"},\n    {\"name\": \"Kerupuk Udang\", \"qty\": 1, \"unit_price\": \"10.000\", \"line_total\": \"10.000\"}\n  ],\n  \"subtotal\": \"108.000\",\n  \"discount\": \"10.800\",\n  \"tax\": \"9.720\",\n  \"total\": \"106.920\",\n  \"payment_method\": \"KARTU DEBIT\",\n  \"uncertain_fields\": []\n}",
+  "backend": "visionpsy2-850m-gguf-q4_k_m-imat/llama.cpp-cpu",
+  "seconds": 46.3,
+  "note": "Raw VisionPsy2 answer from the live local run on 2026-12-25; replay only, not a live run."
+}

@@ -1,0 +1,106 @@
+{
+  "source_image": "examples/receipt_clear.png",
+  "backend": "visionpsy2-850m-gguf-q4_k_m-imat/llama.cpp-cpu",
+  "model_seconds": 244.6,
+  "prompt": "You are reading a photo of a shopping receipt. Extract ONLY what is printed on the receipt. Do not guess values you cannot read; use null instead and list the field name in \"uncertain_fields\".\n\nReply with ONE JSON object and nothing else, in exactly this shape:\n{\n  \"merchant\": \"store name or null\",\n  \"date\": \"YYYY-MM-DD or null\",\n  \"currency\": \"ISO code like IDR, JPY, USD, or null\",\n  \"items\": [\n    {\"name\": \"item name\", \"qty\": 1, \"unit_price\": 0, \"line_total\": 0}\n  ],\n  \"subtotal\": 0,\n  \"discount\": 0,\n  \"tax\": 0,\n  \"total\": 0,\n  \"payment_method\": \"CASH, CARD, QRIS, ... or null\",\n  \"uncertain_fields\": [\"field names you could not read clearly\"]\n}\n\nRules:\n- Numbers are plain numbers without thousand separators or currency symbols.\n- IMPORTANT: on Indonesian receipts a dot is a THOUSAND separator, not a decimal point. \"68.000\" means sixty-eight thousand and must be output as 68000, never 68. \"1.250.500\" must be output as 1250500. A comma is the decimal separator: \"9.720,50\" means 9720.5.\n- qty, unit_price and line_total come from the receipt; if only a line total is printed, set qty to 1 and unit_price equal to line_total.\n- discount and tax are 0 when not printed. subtotal is null when no subtotal line is printed; never copy the total into subtotal.\n- Look carefully between SUBTOTAL and TOTAL for extra lines: PROMO/DISKON lines are the discount (output as a positive amount, e.g. \"PROMO MEMBER -10%  -10.800\" -> discount 10800) and PB1/PPN/TAX lines are the tax (e.g. \"PB1 10%  9.720\" -> tax 9720). Do not drop these lines; subtotal - discount + tax must equal the printed total.\n- payment_method mapping: \"TUNAI\"/\"CASH\" -> \"CASH\", \"KARTU DEBIT\"/\"KARTU KREDIT\"/\"DEBIT\"/\"CREDIT\" -> \"CARD\", \"QRIS\" -> \"QRIS\". Read the actual payment line; do not default to CASH.\n- Keep item names exactly as printed.\n- Output JSON only. No explanation, no markdown fences.",
+  "raw_model_answer": "{\n  \"merchant\": \"TOKO MAKMUR JAYA\",\n  \"date\": \"2026-12-20\",\n  \"currency\": \"IDR\",\n  \"items\": [\n    {\"name\": \"Beras Premium 5kg\", \"qty\": 1, \"unit_price\": \"68.000\", \"line_total\": \"68.000\"},\n    {\"name\": \"Minyak Goreng 2L\", \"qty\": 2, \"unit_price\": \"21.000\", \"line_total\": \"42.000\"},\n    {\"name\": \"Telur Ayam 1kg\", \"qty\": 1, \"unit_price\": \"27.500\", \"line_total\": \"27.500\"},\n    {\"name\": \"Gula Pasir 1kg\", \"qty\": 3, \"unit_price\": \"14.500\", \"line_total\": \"43.500\"}\n  ],\n  \"subtotal\": \"181.000\",\n  \"discount\": 0,\n  \"tax\": 0,\n  \"total\": \"181.000\",\n  \"payment_method\": \"TUNAI\",\n  \"uncertain_fields\": []\n}",
+  "extraction": {
+    "merchant": "TOKO MAKMUR JAYA",
+    "date": "2026-12-20",
+    "currency": "IDR",
+    "items": [
+      {
+        "name": "Beras Premium 5kg",
+        "qty": 1,
+        "unit_price": 68000,
+        "line_total": 68000
+      },
+      {
+        "name": "Minyak Goreng 2L",
+        "qty": 2,
+        "unit_price": 21000,
+        "line_total": 42000
+      },
+      {
+        "name": "Telur Ayam 1kg",
+        "qty": 1,
+        "unit_price": 27500,
+        "line_total": 27500
+      },
+      {
+        "name": "Gula Pasir 1kg",
+        "qty": 3,
+        "unit_price": 14500,
+        "line_total": 43500
+      }
+    ],
+    "subtotal": 181000,
+    "discount": 0,
+    "tax": 0,
+    "total": 181000,
+    "payment_method": "TUNAI",
+    "uncertain_fields": [],
+    "_corrections": [
+      "subtotal: '181.000' -> 181000 (dot thousand separator, IDR)",
+      "total: '181.000' -> 181000 (dot thousand separator, IDR)",
+      "items[0].unit_price: '68.000' -> 68000 (dot thousand separator, IDR)",
+      "items[0].line_total: '68.000' -> 68000 (dot thousand separator, IDR)",
+      "items[1].unit_price: '21.000' -> 21000 (dot thousand separator, IDR)",
+      "items[1].line_total: '42.000' -> 42000 (dot thousand separator, IDR)",
+      "items[2].unit_price: '27.500' -> 27500 (dot thousand separator, IDR)",
+      "items[2].line_total: '27.500' -> 27500 (dot thousand separator, IDR)",
+      "items[3].unit_price: '14.500' -> 14500 (dot thousand separator, IDR)",
+      "items[3].line_total: '43.500' -> 43500 (dot thousand separator, IDR)"
+    ]
+  },
+  "validation": {
+    "status": "verified",
+    "checks": [
+      {
+        "name": "line_total[0]",
+        "ok": true,
+        "detail": "1 x 68000 = 68000"
+      },
+      {
+        "name": "line_total[1]",
+        "ok": true,
+        "detail": "2 x 21000 = 42000"
+      },
+      {
+        "name": "line_total[2]",
+        "ok": true,
+        "detail": "1 x 27500 = 27500"
+      },
+      {
+        "name": "line_total[3]",
+        "ok": true,
+        "detail": "3 x 14500 = 43500"
+      },
+      {
+        "name": "items_sum_vs_subtotal",
+        "ok": true,
+        "detail": "items sum 181000 vs subtotal 181000"
+      },
+      {
+        "name": "total_equation",
+        "ok": true,
+        "detail": "181000 - discount 0 + tax 0 = 181000 vs printed total 181000"
+      }
+    ],
+    "reasons": [],
+    "computed": {
+      "items_sum": 181000.0,
+      "expected_total": 181000.0
+    }
+  },
+  "expense_record": {
+    "date": "2026-12-20",
+    "merchant": "TOKO MAKMUR JAYA",
+    "currency": "IDR",
+    "total": 181000,
+    "items": 4,
+    "payment_method": "TUNAI",
+    "status": "verified",
+    "source_image": "examples/receipt_clear.png"
+  }
+}

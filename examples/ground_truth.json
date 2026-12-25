@@ -1,0 +1,104 @@
+{
+  "receipt_clear": {
+    "merchant": "TOKO MAKMUR JAYA",
+    "date": "2026-12-20",
+    "currency": "IDR",
+    "items": [
+      {
+        "name": "Beras Premium 5kg",
+        "qty": 1,
+        "unit_price": 68000,
+        "line_total": 68000
+      },
+      {
+        "name": "Minyak Goreng 2L",
+        "qty": 2,
+        "unit_price": 21000,
+        "line_total": 42000
+      },
+      {
+        "name": "Telur Ayam 1kg",
+        "qty": 1,
+        "unit_price": 27500,
+        "line_total": 27500
+      },
+      {
+        "name": "Gula Pasir 1kg",
+        "qty": 3,
+        "unit_price": 14500,
+        "line_total": 43500
+      }
+    ],
+    "subtotal": 181000,
+    "discount": 0,
+    "tax": 0,
+    "total": 181000,
+    "payment_method": "CASH"
+  },
+  "receipt_blurry": {
+    "merchant": "WARUNG BU SARI",
+    "date": "2026-12-21",
+    "currency": "IDR",
+    "items": [
+      {
+        "name": "Kopi Bubuk 200g",
+        "qty": 2,
+        "unit_price": 18000,
+        "line_total": 36000
+      },
+      {
+        "name": "Susu Kental Manis",
+        "qty": 4,
+        "unit_price": 11500,
+        "line_total": 46000
+      },
+      {
+        "name": "Roti Tawar",
+        "qty": 1,
+        "unit_price": 16000,
+        "line_total": 16000
+      }
+    ],
+    "subtotal": null,
+    "discount": 0,
+    "tax": 0,
+    "total": 98000,
+    "payment_method": "QRIS"
+  },
+  "receipt_discount": {
+    "merchant": "SATE & GRILL NUSANTARA",
+    "date": "2026-12-22",
+    "currency": "IDR",
+    "items": [
+      {
+        "name": "Sate Ayam 10 tusuk",
+        "qty": 2,
+        "unit_price": 35000,
+        "line_total": 70000
+      },
+      {
+        "name": "Nasi Putih",
+        "qty": 2,
+        "unit_price": 8000,
+        "line_total": 16000
+      },
+      {
+        "name": "Es Teh Manis",
+        "qty": 2,
+        "unit_price": 6000,
+        "line_total": 12000
+      },
+      {
+        "name": "Kerupuk Udang",
+        "qty": 1,
+        "unit_price": 10000,
+        "line_total": 10000
+      }
+    ],
+    "subtotal": 108000,
+    "discount": 10800,
+    "tax": 9720,
+    "total": 106920,
+    "payment_method": "CARD"
+  }
+}

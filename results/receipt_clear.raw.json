@@ -1,0 +1,6 @@
+{
+  "raw_text": "{\n  \"merchant\": \"TOKO MAKMUR JAYA\",\n  \"date\": \"2026-12-20\",\n  \"currency\": \"IDR\",\n  \"items\": [\n    {\"name\": \"Beras Premium 5kg\", \"qty\": 1, \"unit_price\": \"68.000\", \"line_total\": \"68.000\"},\n    {\"name\": \"Minyak Goreng 2L\", \"qty\": 2, \"unit_price\": \"21.000\", \"line_total\": \"42.000\"},\n    {\"name\": \"Telur Ayam 1kg\", \"qty\": 1, \"unit_price\": \"27.500\", \"line_total\": \"27.500\"},\n    {\"name\": \"Gula Pasir 1kg\", \"qty\": 3, \"unit_price\": \"14.500\", \"line_total\": \"43.500\"}\n  ],\n  \"subtotal\": \"181.000\",\n  \"discount\": 0,\n  \"tax\": 0,\n  \"total\": \"181.000\",\n  \"payment_method\": \"TUNAI\",\n  \"uncertain_fields\": []\n}",
+  "backend": "visionpsy2-850m-gguf-q4_k_m-imat/llama.cpp-cpu",
+  "seconds": 244.6,
+  "note": "Raw VisionPsy2 answer from the live local run on 2026-12-25; replay only, not a live run."
+}

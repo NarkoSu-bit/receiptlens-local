@@ -1,0 +1,62 @@
+=== receipt_clear ===
+merchant : TOKO MAKMUR JAYA
+date     : 2026-12-20   currency: IDR
+  1 x Beras Premium 5kg @ 68000 = 68000
+  2 x Minyak Goreng 2L @ 21000 = 42000
+  1 x Telur Ayam 1kg @ 27500 = 27500
+  3 x Gula Pasir 1kg @ 14500 = 43500
+total    : 181000 (TUNAI)
+status   : verified  backend: visionpsy2-850m-gguf-q4_k_m-imat/llama.cpp-cpu  model_seconds: 244.6
+  corrected: subtotal: '181.000' -> 181000 (dot thousand separator, IDR)
+  corrected: total: '181.000' -> 181000 (dot thousand separator, IDR)
+  corrected: items[0].unit_price: '68.000' -> 68000 (dot thousand separator, IDR)
+  corrected: items[0].line_total: '68.000' -> 68000 (dot thousand separator, IDR)
+  corrected: items[1].unit_price: '21.000' -> 21000 (dot thousand separator, IDR)
+  corrected: items[1].line_total: '42.000' -> 42000 (dot thousand separator, IDR)
+  corrected: items[2].unit_price: '27.500' -> 27500 (dot thousand separator, IDR)
+  corrected: items[2].line_total: '27.500' -> 27500 (dot thousand separator, IDR)
+  corrected: items[3].unit_price: '14.500' -> 14500 (dot thousand separator, IDR)
+  corrected: items[3].line_total: '43.500' -> 43500 (dot thousand separator, IDR)
+wrote results/receipt_clear.result.json
+appended expense row to results/expenses.csv
+=== receipt_blurry ===
+merchant : WARUNG BU SARI
+date     : 2026-12-21   currency: IDR
+  2 x Kopi Bubuk 200g @ 18000 = 36000
+  4 x Susu Kental Manis @ 11500 = 46000
+  1 x Roti Tawar @ 16000 = 16000
+total    : 98000 (QRIS)
+status   : verified  backend: visionpsy2-850m-gguf-q4_k_m-imat/llama.cpp-cpu  model_seconds: 40.6
+  corrected: total: '98.000' -> 98000 (dot thousand separator, IDR)
+  corrected: items[0].unit_price: '18.000' -> 18000 (dot thousand separator, IDR)
+  corrected: items[0].line_total: '36.000' -> 36000 (dot thousand separator, IDR)
+  corrected: items[1].unit_price: '11.500' -> 11500 (dot thousand separator, IDR)
+  corrected: items[1].line_total: '46.000' -> 46000 (dot thousand separator, IDR)
+  corrected: items[2].unit_price: '16.000' -> 16000 (dot thousand separator, IDR)
+  corrected: items[2].line_total: '16.000' -> 16000 (dot thousand separator, IDR)
+wrote results/receipt_blurry.result.json
+appended expense row to results/expenses.csv
+=== receipt_discount ===
+merchant : SATE & GRILL NUSANTARA
+date     : 2026-12-22   currency: IDR
+  2 x Sate Ayam 10 tusuk @ 35000 = 70000
+  2 x Nasi Putih @ 8000 = 16000
+  2 x Es Teh Manis @ 6000 = 12000
+  1 x Kerupuk Udang @ 10000 = 10000
+total    : 106920 (KARTU DEBIT)
+status   : verified  backend: visionpsy2-850m-gguf-q4_k_m-imat/llama.cpp-cpu  model_seconds: 46.3
+  corrected: subtotal: '108.000' -> 108000 (dot thousand separator, IDR)
+  corrected: discount: '10.800' -> 10800 (dot thousand separator, IDR)
+  corrected: tax: '9.720' -> 9720 (dot thousand separator, IDR)
+  corrected: total: '106.920' -> 106920 (dot thousand separator, IDR)
+  corrected: items[0].unit_price: '35.000' -> 35000 (dot thousand separator, IDR)
+  corrected: items[0].line_total: '70.000' -> 70000 (dot thousand separator, IDR)
+  corrected: items[1].unit_price: '8.000' -> 8000 (dot thousand separator, IDR)
+  corrected: items[1].line_total: '16.000' -> 16000 (dot thousand separator, IDR)
+  corrected: items[2].unit_price: '6.000' -> 6000 (dot thousand separator, IDR)
+  corrected: items[2].line_total: '12.000' -> 12000 (dot thousand separator, IDR)
+  corrected: items[3].unit_price: '10.000' -> 10000 (dot thousand separator, IDR)
+  corrected: items[3].line_total: '10.000' -> 10000 (dot thousand separator, IDR)
+wrote results/receipt_discount.result.json
+appended expense row to results/expenses.csv
+done: results/*.result.json + results/expenses.csv
